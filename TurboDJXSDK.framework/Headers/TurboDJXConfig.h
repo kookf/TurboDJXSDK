@@ -23,33 +23,6 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
-//短视频代理
-@protocol ShortVideoDelegate <NSObject>
-
-@optional
-/**
- * 视频开始播放
- */
-- (void)shortVideoDidStartPlay;
-/**
-* 视频暂停播放
-*/
-- (void)shortVideoDidPause;
-/**
-* 视频恢复播放
-*/
-- (void)shortVideoDidResume;
-/**
-* 视频停止播放
-* @param finished     是否播放完成
-*/
-- (void)shortVideoDidEndPlayWithFinished:(BOOL)finished;
-/**
-* 视频播放失败
-* @param error        失败原因
-*/
-- (void)shortVideoDidFailedToPlayWithError:(NSError *)error;
-@end
 
 @interface TurboDJXConfig : NSObject
 
@@ -86,16 +59,6 @@ NS_ASSUME_NONNULL_BEGIN
 //短剧激励视频奖励成功回调  不需要这个回调的可以不用配置此项
 @property (nonatomic, assign) id<ShortPlayDelegate> playletDelegate;
 
-
-
-//短视频是否隐藏关注按钮 默认 false
-@property (nonatomic, assign) BOOL hideVideoFollow;
-//短视频倒计时奖励视图delegate  不设置代表不显示倒计时视图
-@property (nonatomic, weak) id<ShortVideoDelegate> videoDelegate;
-//如果非全屏展示，建议传一个要展示的size
-@property (nonatomic, assign) CGSize shortVideoBouns;
-//短视频倒计时奖励视图位置(倒计时控件宽高固定为60)
-@property (nonatomic, assign) CGPoint rewardOrigin;
 
 //短剧剧场(短剧列表)是否显示返回按钮，默认不显示
 @property (nonatomic, assign) BOOL showPlayletTheaterBackButton;
